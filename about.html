@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Avocado Bowl</title>
+    <style>
+        /* --- Design System & Reset --- */
+        :root {
+            /* Accessible Color Palette (Strict WCAG AAA Compliance) */
+            --primary: #1b4332;       
+            --primary-light: #2d6a4f;
+            --accent: #d8f3dc;
+            --dark: #081c15;          
+            --light: #fdfdfd;
+            --text: #1a1a1a;          
+            --text-muted: #3a3a3a;    
+            --sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--text);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Distinct Focus style for Keyboard/Low-Vision Navigating Users */
+        a:focus, button:focus, [tabindex]:focus {
+            outline: 4px solid #ffb703; 
+            outline-offset: 4px;
+        }
+
+        /* --- Utility Components --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+        }
+
+        /* --- Enhanced Navigation Bar --- */
+        .navbar {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 1.35rem; 
+            font-weight: 700; 
+            color: var(--primary);
+            padding: 0.5rem 0.5rem;
+            border-bottom: 4px solid transparent;
+            transition: color 0.2s ease, border-bottom-color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-light);
+            border-bottom: 4px solid var(--primary-light);
+        }
+
+        .nav-links a.active {
+            color: var(--dark);
+            border-bottom: 4px solid var(--dark);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 1001;
+            padding: 0.8rem; 
+        }
+
+        .hamburger span {
+            width: 35px;
+            height: 4px;
+            background-color: var(--dark);
+            border-radius: 2px;
+            transition: 0.3s ease;
+        }
+
+        /* --- About Content Layout --- */
+        .about-page-wrapper {
+            padding-top: 8rem;
+            background-color: #f4f6f4;
+            min-height: 80vh;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: #ffffff;
+            padding: 4rem;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #e2e8f0;
+        }
+
+        .story-content h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .story-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .story-image-wrapper img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--dark);
+            color: #ffffff;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.25rem;
+            display: inline-block;
+        }
+
+        .footer-col p, .footer-col ul {
+            color: #e5f5ee;
+            list-style: none;
+            font-size: 1.1rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col ul li a {
+            text-decoration: underline;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            text-align: center;
+            font-size: 1.1rem;
+            color: #e5f5ee;
+        }
+
+        /* --- Responsive Viewports --- */
+        @media (max-width: 992px) {
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                right: 0;
+                top: 75px;
+                background-color: #ffffff;
+                width: 100%;
+                height: calc(100vh - 75px);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                gap: 2rem;
+                transform: translateX(100%);
+                transition: transform 0.4s cubic-bezier(0.1, 0.8, 0.3, 1);
+                box-shadow: 0 15px 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.nav-active {
+                transform: translateX(0%);
+            }
+
+            .nav-links a {
+                font-size: 1.8rem; 
+                padding: 0.8rem 2rem;
+                width: 80%;
+                text-align: center;
+                border-bottom: none;
+                background-color: var(--light);
+                border-radius: 8px;
+            }
+
+            .nav-links a.active {
+                background-color: var(--accent);
+                color: var(--dark);
+            }
+
+            /* Hamburger transform animations */
+            .toggle .line1 { transform: rotate(-45deg) translate(-7px, 7px); }
+            .toggle .line2 { opacity: 0; }
+            .toggle .line3 { transform: rotate(45deg) translate(-7px, -7px); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="logo">🥑 Avocado Bowl</a>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="locations.html">Locations</a></li>
+            <li><a href="about.html" class="active" aria-current="page">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" aria-expanded="false" aria-label="Open Mobile Menu">
+            <span class="line1"></span>
+            <span class="line2"></span>
+            <span class="line3"></span>
+        </button>
+    </nav>
+
+    <main class="about-page-wrapper">
+        <div class="container">
+            <h1 class="section-title">Our Story</h1>
+            <p class="section-subtitle">How we started redefining clean, nutrient-dense fast food.</p>
+            
+            <div class="story-grid">
+                <article class="story-content">
+                    <h2>Rooted in Freshness</h2>
+                    <p>Founded in 2024, Avocado Bowl began with a simple observation: it shouldn't be difficult to get a fast, nutritious meal that leaves you feeling energized instead of weighed down.</p>
+                    <p>We built our entire kitchen model around nature's greatest superfood—the buttery Hass avocado. By layering perfectly ripe slices over hearty grains, crisp farm-fresh greens, and lean, sustainably sourced proteins, we created clean bowls designed to satisfy your hunger and fuel an active lifestyle.</p>
+                    <p>Today, we work hand-in-hand with independent regional farms to source our seasonal ingredients, ensuring that everything served on your plate was grown responsibly and picked at peak flavor.</p>
+                </article>
+
+                <div class="story-image-wrapper">
+                    <img src="images/about-story.webp" alt="Freshly sliced organic avocados sitting alongside healthy salad ingredients on a rustic kitchen table" onerror="this.src='https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=600&auto=format&fit=crop&q=80'">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>Avocado Bowl</h2>
+                <p>Redefining fast casual food with fresh, nutrient-dense bowls built around nature's best superfood.</p>
+            </div>
+            <div class="footer-col">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="menu.html">Our Menu</a></li>
+                    <li><a href="locations.html">Our Locations</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html">Get in Touch</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h2>Hours</h2>
+                <p>Monday - Friday: 8:00 AM - 9:00 PM<br>
+                Saturday: 9:00 AM - 8:00 PM<br>
+                <strong>Sunday: Closed</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Avocado Bowl Restaurant. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            const isOpened = navLinks.classList.toggle('nav-active');
+            hamburger.classList.toggle('toggle');
+            
+            hamburger.setAttribute('aria-expanded', isOpened);
+            hamburger.setAttribute('aria-label', isOpened ? 'Close Mobile Menu' : 'Open Mobile Menu');
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768 && navLinks.classList.contains('nav-active')) {
+                navLinks.classList.remove('nav-active');
+                hamburger.classList.remove('toggle');
+                hamburger.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
+</body>
+</html>
